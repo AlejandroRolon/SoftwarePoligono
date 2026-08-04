@@ -73,6 +73,7 @@ public class EntrenamientoService {
                         e.getDia(), e.getMes(), e.getAnio(),
                         e.getEjercicio(),
                         e.getCalificacion(),
+                        e.getAsistencia(),
                         Math.round(general * 100.0) / 100.0
                 ));
             }

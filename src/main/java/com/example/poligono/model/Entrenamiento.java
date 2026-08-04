@@ -36,8 +36,11 @@ public class Entrenamiento {
     @Column(nullable = false)
     private Integer anio;
 
-    @Column(nullable = false)
+@Column(nullable = false)
     private Double calificacion;
+
+    @Column(length = 20)
+    private String asistencia;
 
     @Column(length = 500)
     private String observaciones;
@@ -46,13 +49,14 @@ public class Entrenamiento {
     }
 
     public Entrenamiento(Area area, String ejercicio, Integer dia, Integer mes, Integer anio,
-                         Double calificacion, String observaciones) {
+                         Double calificacion, String asistencia, String observaciones) {
         this.area = area;
         this.ejercicio = ejercicio;
         this.dia = dia;
         this.mes = mes;
         this.anio = anio;
         this.calificacion = calificacion;
+        this.asistencia = asistencia;
         this.observaciones = observaciones;
     }
 
@@ -118,6 +122,14 @@ public class Entrenamiento {
 
     public void setCalificacion(Double calificacion) {
         this.calificacion = calificacion;
+    }
+
+    public String getAsistencia() {
+        return asistencia;
+    }
+
+    public void setAsistencia(String asistencia) {
+        this.asistencia = asistencia;
     }
 
     public String getObservaciones() {

@@ -90,6 +90,7 @@ export interface EntrenamientoRegistro {
   mes: number;
   anio: number;
   calificacion: number;
+  asistencia?: "PRESENTE" | "AUSENTE";
   observaciones?: string;
 }
 
@@ -101,6 +102,7 @@ export interface EntrenamientoFila {
   anio: number;
   ejercicio: string;
   calificacion: number;
+  asistencia?: "PRESENTE" | "AUSENTE";
   general: number;
 }
 

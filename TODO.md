@@ -35,3 +35,6 @@
 - [x] Agregar funciones de entrenamiento en `api.ts`
 - [x] Rediseñar componente `AreaEntrenamiento` (registro, tabla, detalle)
 - [x] Actualizar las 5 páginas de área
+
+
+necesito que "Detalle" que me gusta esos filtros que hay pero agrega un calendario para filtrar por fecha y si no hay contenido pues salga el mensaje de "No hay contenido disponible" también se puede por deportista y ejercicio, tal como esta, en la tabla debe mostrar nombres y apellidos, tipo de ejercicio y la calificacion que tiene, el dia, mes y año y si cumplio con la asistencia y general del desempeño en todos los ejercicio, hacer un promedio general y ponerlo tambien en la tabla, ademas un boton de ver detalles y salga un ventana modal con la grafica de lineas la de creciente y descdiente dependiendo el rendimiento y se pueda filtrar por ejercicio o general y por fecha que sea mes, dia y año

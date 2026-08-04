@@ -9,13 +9,15 @@ public class EntrenamientoFilaDTO {
     private Integer anio;
     private String ejercicio;
     private Double calificacion;
+    private String asistencia;
     private Double general;
 
     public EntrenamientoFilaDTO() {
     }
 
     public EntrenamientoFilaDTO(Long deportistaId, String deportistaNombre, Integer dia, Integer mes,
-                                Integer anio, String ejercicio, Double calificacion, Double general) {
+                                Integer anio, String ejercicio, Double calificacion, String asistencia,
+                                Double general) {
         this.deportistaId = deportistaId;
         this.deportistaNombre = deportistaNombre;
         this.dia = dia;
@@ -23,6 +25,7 @@ public class EntrenamientoFilaDTO {
         this.anio = anio;
         this.ejercicio = ejercicio;
         this.calificacion = calificacion;
+        this.asistencia = asistencia;
         this.general = general;
     }
 
@@ -80,6 +83,14 @@ public class EntrenamientoFilaDTO {
 
     public void setCalificacion(Double calificacion) {
         this.calificacion = calificacion;
+    }
+
+    public String getAsistencia() {
+        return asistencia;
+    }
+
+    public void setAsistencia(String asistencia) {
+        this.asistencia = asistencia;
     }
 
     public Double getGeneral() {

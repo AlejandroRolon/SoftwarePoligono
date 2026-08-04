@@ -13,6 +13,7 @@ public class EntrenamientoDTO {
     private Integer mes;
     private Integer anio;
     private Double calificacion;
+    private String asistencia;
     private String observaciones;
 
     public EntrenamientoDTO() {
@@ -26,6 +27,7 @@ public class EntrenamientoDTO {
         this.mes = e.getMes();
         this.anio = e.getAnio();
         this.calificacion = e.getCalificacion();
+        this.asistencia = e.getAsistencia();
         this.observaciones = e.getObservaciones();
         if (e.getDeportista() != null) {
             this.deportistaId = e.getDeportista().getId();
@@ -103,6 +105,14 @@ public class EntrenamientoDTO {
 
     public void setCalificacion(Double calificacion) {
         this.calificacion = calificacion;
+    }
+
+    public String getAsistencia() {
+        return asistencia;
+    }
+
+    public void setAsistencia(String asistencia) {
+        this.asistencia = asistencia;
     }
 
     public String getObservaciones() {

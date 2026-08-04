@@ -3,13 +3,15 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-ArrowLeft,
+  ArrowLeft,
   Plus,
   History,
   BarChart3,
   TrendingUp,
   TrendingDown,
   Lightbulb,
+  Check,
+  X,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -68,7 +70,8 @@ export default function AreaEntrenamiento({
   const [formDia, setFormDia] = useState(new Date().getDate());
   const [formMes, setFormMes] = useState(new Date().getMonth() + 1);
   const [formAnio, setFormAnio] = useState(new Date().getFullYear());
-  const [formCalificacion, setFormCalificacion] = useState(50);
+const [formCalificacion, setFormCalificacion] = useState(50);
+  const [formAsistencia, setFormAsistencia] = useState<"" | "PRESENTE" | "AUSENTE">("");
   const [formObservaciones, setFormObservaciones] = useState("");
   const [saving, setSaving] = useState(false);
   const [saveMsg, setSaveMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null);
@@ -103,10 +106,24 @@ export default function AreaEntrenamiento({
       .finally(() => setLoadingDetalle(false));
   };
 
+  const manejarAsistencia = (tipo: "PRESENTE" | "AUSENTE") => {
+    setFormAsistencia(tipo);
+    if (tipo === "AUSENTE") {
+      setFormCalificacion(20); // Rango automático 10-30 (punto medio)
+    }
+  };
+
   const handleGuardar = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formDeportista) {
       setSaveMsg({ type: "err", text: "Selecciona un deportista." });
+      return;
+    }
+    if (!formAsistencia) {
+      setSaveMsg({
+        type: "err",
+        text: "Marca la asistencia (presente o ausente) para poder registrar.",
+      });
       return;
     }
     setSaving(true);
@@ -119,11 +136,13 @@ export default function AreaEntrenamiento({
         mes: formMes,
         anio: formAnio,
         calificacion: formCalificacion,
+        asistencia: formAsistencia,
         observaciones: formObservaciones || undefined,
       });
       setSaveMsg({ type: "ok", text: "Registro guardado correctamente." });
       setFormObservaciones("");
       setFormCalificacion(50);
+      setFormAsistencia("");
     } catch (err) {
       setSaveMsg({
         type: "err",
@@ -134,6 +153,28 @@ export default function AreaEntrenamiento({
     } finally {
       setSaving(false);
     }
+  };
+
+  const categoriaCalificacion = (
+    valor: number
+  ): { label: string; clase: string } => {
+    if (valor <= 30)
+      return {
+        label: "Mala",
+        clase:
+          "bg-red-100 text-red-700 dark:bg-red-900/50 dark:text-red-400",
+      };
+    if (valor <= 60)
+      return {
+        label: "Regular",
+        clase:
+          "bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-400",
+      };
+    return {
+      label: "Buena",
+      clase:
+        "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400",
+    };
   };
 
   const chartData = (detalle?.serieMensual ?? []).map((p) => ({
@@ -246,9 +287,38 @@ export default function AreaEntrenamiento({
       {/* Vista: Registrar */}
       {view === "registro" && (
         <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-          <div className="mb-4 flex items-center gap-2">
-            <Plus className="h-5 w-5 text-zinc-500" />
-            <h2 className="text-lg font-semibold">Nuevo registro — {titulo}</h2>
+          <div className="mb-4 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Plus className="h-5 w-5 text-zinc-500" />
+              <h2 className="text-lg font-semibold">Nuevo registro — {titulo}</h2>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="rounded-lg bg-zinc-100 px-3 py-1.5 text-xs font-semibold text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                Asistencia
+              </span>
+              <button
+                type="button"
+                onClick={() => manejarAsistencia("PRESENTE")}
+                className={`flex h-9 w-9 items-center justify-center rounded-xl border-2 text-sm font-bold transition-all ${
+                  formAsistencia === "PRESENTE"
+                    ? "border-emerald-500 bg-emerald-100 text-emerald-600 dark:border-emerald-400 dark:bg-emerald-900/50 dark:text-emerald-400"
+                    : "border-zinc-300 bg-white text-zinc-400 hover:bg-zinc-100 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-500"
+                }`}
+              >
+                <Check className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => manejarAsistencia("AUSENTE")}
+                className={`flex h-9 w-9 items-center justify-center rounded-xl border-2 text-sm font-bold transition-all ${
+                  formAsistencia === "AUSENTE"
+                    ? "border-red-500 bg-red-100 text-red-600 dark:border-red-400 dark:bg-red-900/50 dark:text-red-400"
+                    : "border-zinc-300 bg-white text-zinc-400 hover:bg-zinc-100 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-500"
+                }`}
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
           </div>
           <form onSubmit={handleGuardar} className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
@@ -332,19 +402,47 @@ export default function AreaEntrenamiento({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                  Calificación (0-100)
-                </label>
+                <div className="mb-1 flex items-center justify-between gap-2">
+                  <label className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+                    Calificación (10-100)
+                  </label>
+                  <span
+                    className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${
+                      categoriaCalificacion(formCalificacion).clase
+                    }`}
+                  >
+                    {categoriaCalificacion(formCalificacion).label}
+                  </span>
+                </div>
                 <input
                   type="number"
-                  min={0}
+                  min={10}
                   max={100}
                   value={formCalificacion}
                   onChange={(e) => setFormCalificacion(Number(e.target.value))}
-                  className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm focus:border-zinc-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-800"
+                  disabled={formAsistencia === "AUSENTE"}
+                  className="w-full rounded-xl border border-zinc-300 bg-white px-3 py-2 text-sm focus:border-zinc-500 focus:outline-none disabled:cursor-not-allowed disabled:bg-zinc-100 disabled:text-zinc-400 dark:border-zinc-700 dark:bg-zinc-800 dark:disabled:bg-zinc-800/50"
                   required
                 />
               </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 rounded-xl bg-zinc-50 p-3 text-xs text-zinc-600 dark:bg-zinc-800/50 dark:text-zinc-400">
+              <span className="font-semibold">Escala:</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 font-semibold text-red-700 dark:bg-red-900/50 dark:text-red-400">
+                10-30 Mala
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 font-semibold text-amber-700 dark:bg-amber-900/50 dark:text-amber-400">
+                30-60 Regular
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 font-semibold text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400">
+                60-100 Buena
+              </span>
+              {formAsistencia === "AUSENTE" && (
+                <span className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-red-600 dark:text-red-400">
+                  Calificación automática (10-30) por ausencia
+                </span>
+              )}
             </div>
 
             <div>
@@ -417,6 +515,7 @@ export default function AreaEntrenamiento({
                       <th className="px-3 py-2">Fecha</th>
                       <th className="px-3 py-2">Ejercicio</th>
                       <th className="px-3 py-2">Calificación</th>
+                      <th className="px-3 py-2">Asistencia</th>
                       <th className="px-3 py-2">General</th>
                       <th className="px-3 py-2 text-right">Detalle</th>
                     </tr>
@@ -435,9 +534,28 @@ export default function AreaEntrenamiento({
                         </td>
                         <td className="px-3 py-2">{f.ejercicio}</td>
                         <td className="px-3 py-2">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-700 dark:bg-blue-900/50 dark:text-blue-400">
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${categoriaCalificacion(f.calificacion).clase}`}
+                          >
                             {f.calificacion}
                           </span>
+                        </td>
+                        <td className="px-3 py-2">
+                          {f.asistencia === "AUSENTE" ? (
+                            <span
+                              className="inline-flex items-center gap-1 rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700 dark:bg-red-900/50 dark:text-red-400"
+                            >
+                              <X className="h-3 w-3" />
+                              Ausente
+                            </span>
+                          ) : (
+                            <span
+                              className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400"
+                            >
+                              <Check className="h-3 w-3" />
+                              Presente
+                            </span>
+                          )}
                         </td>
                         <td className="px-3 py-2">
                           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-400">
