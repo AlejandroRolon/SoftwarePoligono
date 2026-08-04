@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
-import { Crosshair, Trophy, Users, BarChart3 } from "lucide-react";
+import { Crosshair, Trophy, Users, BarChart3, Dumbbell } from "lucide-react";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
 const navItems = [
   { href: "/", label: "Inicio", icon: Crosshair },
   { href: "/deportistas", label: "Deportistas", icon: Users },
+  { href: "/entrenamiento", label: "Entrenamiento", icon: Dumbbell },
   { href: "/estadisticas", label: "Estadísticas", icon: BarChart3 },
 ];
 

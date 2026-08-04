@@ -71,3 +71,83 @@ export async function getEstadisticas(): Promise<Estadisticas> {
   return res.json();
 }
 
+// ===== Entrenamiento =====
+
+export type AreaEntrenamiento =
+  | "FISICO"
+  | "PSICOLOGICO"
+  | "TECNICO"
+  | "TECNICO_ESPECIAL"
+  | "MEDICO";
+
+export interface EntrenamientoRegistro {
+  id?: number;
+  deportistaId: number;
+  deportistaNombre?: string;
+  area: AreaEntrenamiento;
+  ejercicio: string;
+  dia: number;
+  mes: number;
+  anio: number;
+  calificacion: number;
+  observaciones?: string;
+}
+
+export interface EntrenamientoFila {
+  deportistaId: number;
+  deportistaNombre: string;
+  dia: number;
+  mes: number;
+  anio: number;
+  ejercicio: string;
+  calificacion: number;
+  general: number;
+}
+
+export interface PuntoMensual {
+  mes: number;
+  anio: number;
+  promedio: number;
+}
+
+export interface EntrenamientoDetalle {
+  deportistaId: number;
+  deportistaNombre: string;
+  area: AreaEntrenamiento;
+  serieMensual: PuntoMensual[];
+  promedioPorEjercicio: Record<string, number>;
+  recomendaciones: string[];
+}
+
+export async function registrarEntrenamiento(
+  deportistaId: number,
+  data: Omit<EntrenamientoRegistro, "deportistaId" | "id">
+): Promise<EntrenamientoRegistro> {
+  const res = await fetch(`${API_BASE}/entrenamientos/${deportistaId}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  if (!res.ok) throw new Error(`Error ${res.status} al registrar entrenamiento`);
+  return res.json();
+}
+
+export async function getTablaEntrenamiento(
+  area: AreaEntrenamiento
+): Promise<EntrenamientoFila[]> {
+  const res = await fetch(`${API_BASE}/entrenamientos/tabla?area=${area}`);
+  if (!res.ok) throw new Error(`Error ${res.status} al obtener tabla de entrenamiento`);
+  return res.json();
+}
+
+export async function getDetalleEntrenamiento(
+  deportistaId: number,
+  area: AreaEntrenamiento
+): Promise<EntrenamientoDetalle> {
+  const res = await fetch(
+    `${API_BASE}/entrenamientos/detalle/${deportistaId}?area=${area}`
+  );
+  if (!res.ok) throw new Error(`Error ${res.status} al obtener detalle de entrenamiento`);
+  return res.json();
+}
+

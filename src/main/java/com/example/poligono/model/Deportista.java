@@ -48,6 +48,9 @@ public class Deportista {
     @OneToMany(mappedBy = "deportista", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<ParticipacionEvento> participaciones = new ArrayList<>();
 
+    @OneToMany(mappedBy = "deportista", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Entrenamiento> entrenamientos = new ArrayList<>();
+
     public Deportista() {
     }
 
@@ -66,7 +69,6 @@ public class Deportista {
         this.oro = oro;
     }
 
-    // Helpers para relaciones bidireccionales
     public void addRendimiento(RendimientoMensual r) {
         rendimientos.add(r);
         r.setDeportista(this);
@@ -85,6 +87,16 @@ public class Deportista {
     public void removeParticipacion(ParticipacionEvento p) {
         participaciones.remove(p);
         p.setDeportista(null);
+    }
+
+    public void addEntrenamiento(Entrenamiento e) {
+        entrenamientos.add(e);
+        e.setDeportista(this);
+    }
+
+    public void removeEntrenamiento(Entrenamiento e) {
+        entrenamientos.remove(e);
+        e.setDeportista(null);
     }
 
     public Long getId() {
@@ -198,5 +210,12 @@ public class Deportista {
     public void setParticipaciones(List<ParticipacionEvento> participaciones) {
         this.participaciones = participaciones;
     }
-}
 
+    public List<Entrenamiento> getEntrenamientos() {
+        return entrenamientos;
+    }
+
+    public void setEntrenamientos(List<Entrenamiento> entrenamientos) {
+        this.entrenamientos = entrenamientos;
+    }
+}

@@ -1,27 +1,37 @@
-# TODO — Plataforma Polígono de Tiro
+# TODO — Polígono de Tiro
 
-## Backend (Spring Boot)
-- [x] Actualizar `pom.xml` (JPA, PostgreSQL, Validation)
-- [x] Configurar `application.properties` (conexión PostgreSQL)
-- [x] Crear entidades: Deportista, RendimientoMensual, ParticipacionEvento
-- [x] Crear repositorios JPA
-- [x] Crear DTOs
-- [x] Crear DeportistaService
-- [x] Crear controladores (DeportistaController, EstadisticasController)
-- [x] Crear CorsConfig
-- [x] Crear data.sql (datos semilla)
+## Pasos del plan
 
-## Frontend (Next.js)
-- [x] Instalar recharts y lucide-react
-- [x] Crear src/lib/api.ts
-- [x] Actualizar layout.tsx (navbar)
-- [x] Crear dashboard (page.tsx)
-- [x] Crear página deportistas
-- [x] Crear página detalle deportista con gráfica lineal
-- [x] Crear página estadísticas
+- [x] 1. Modificar `data.sql`: eliminar datos semilla y agregar índices en FK
+- [x] 2. Verificar estructura y compilar backend (mvnw compile) — OK
+- [ ] 3. Ejecutar backend (Spring Boot)
+- [ ] 4. Ejecutar frontend (Next.js)
+- [ ] 5. Probar comunicación frontend-backend
 
-## Ejecución y pruebas
-- [ ] Compilar y ejecutar backend
-- [ ] Ejecutar frontend
-- [ ] Probar comunicación frontend-backend
+## Módulo Entrenamiento (visual)
 
+- [x] Crear hub `/entrenamiento` con 5 áreas
+- [x] Crear componente reutilizable `AreaEntrenamiento`
+- [x] Crear página `/entrenamiento/fisico`
+- [x] Crear página `/entrenamiento/psicologico`
+- [x] Crear página `/entrenamiento/tecnico`
+- [x] Crear página `/entrenamiento/tecnico-especial`
+- [x] Crear página `/entrenamiento/medico`
+- [x] Agregar enlace "Entrenamiento" en la navegación
+
+## Módulo Entrenamiento (backend)
+
+- [x] Crear entidad `Entrenamiento`
+- [x] Crear repositorio `EntrenamientoRepository`
+- [x] Agregar relación entrenamientos en `Deportista`
+- [x] Crear DTOs: `EntrenamientoDTO`, `EntrenamientoFilaDTO`, `EntrenamientoDetalleDTO`
+- [x] Crear servicio `EntrenamientoService`
+- [x] Crear controlador `EntrenamientoController`
+- [x] Agregar índices de entrenamiento en `data.sql`
+- [x] Compilar backend — OK
+
+## Módulo Entrenamiento (frontend funcional)
+
+- [x] Agregar funciones de entrenamiento en `api.ts`
+- [x] Rediseñar componente `AreaEntrenamiento` (registro, tabla, detalle)
+- [x] Actualizar las 5 páginas de área
